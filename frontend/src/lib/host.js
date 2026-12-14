@@ -18,6 +18,10 @@ export function storefrontSlugFromHost() {
 }
 
 export function storefrontUrl(slug) {
+  const host = window.location.hostname.toLowerCase()
+  if (!import.meta.env.VITE_STOREFRONT_URL && SHARED_HOST_SUFFIXES.some((s) => host.endsWith(s))) {
+    return `${window.location.origin}/site/${slug}`
+  }
   const tpl = import.meta.env.VITE_STOREFRONT_URL || `${window.location.protocol}//{slug}.localhost:${window.location.port || 80}`
   return tpl.replace('{slug}', slug)
 }

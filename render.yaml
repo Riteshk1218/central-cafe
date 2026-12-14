@@ -1,0 +1,36 @@
+# Render Blueprint for the Central Cafe live demo (free plan).
+databases:
+  - name: central-cafe-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "17"
+    databaseName: central_cafe_db
+    user: central_cafe_db_user
+
+services:
+  - type: web
+    name: central-cafe
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health/
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: central-cafe-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: SERVE_MEDIA
+        value: "True"
+      - key: SEED_DEMO
+        value: "True"
+      - key: WEB_CONCURRENCY
+        value: "2"
+      - key: TIME_ZONE
+        value: Asia/Kolkata
